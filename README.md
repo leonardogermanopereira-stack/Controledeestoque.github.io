@@ -10,12 +10,10 @@
       margin: 20px;
       background: #f4f4f4;
     }
-
     h1{
       text-align: center;
       }
-
-      .container {
+  .container {
         background: white;
         padding: 20px;
         max-width: 600px;
@@ -23,13 +21,11 @@
         border-radius: 10px;
         box-shadow: 0 0 10px #ccc;
       }
-
-      input{
+        input{
         padding: 8px;
         margin: 5px;
         width: calc(100%-20px);
       }
-
       button{
         padding: 10px;
         background: green;
@@ -39,7 +35,6 @@
         width: 100%;
         margin-top: 10px;
       }
-
       table{ 
         width: 100%;
         margin top: 20px;
@@ -49,11 +44,9 @@
        border: 1px solid #ccc;
        text-align: center;
       }
-
       th, td{
         padding: 10px;
       }
-
       .delete{
         background: red;
         padding: 5px;
@@ -89,8 +82,39 @@
    let estoque = JSON.parse(localStorage.getltem("estoque")) || [];
 
    function salvar() {
-    slocalStorage.setltem("estoque", JSON.stringfy(estoque));
+    localStorage.setltem("estoque", JSON.stringfy(estoque));
    }
+ function renderizar(){
+   let tabela = document.getElementByld("tabelaEstoque");
+   tabela.innerHTML ="";
 
- </script>
+   estoque.forEach(item, index) => {
+     tabela.innerHTML +=`
+     <tr>
+      <td>${item.nome}</td>
+      <td>${item.quantidade}</td>
+      <td><button class="delete" onclick="remover(${index})">X</button></td>
+    </tr>
+  `;
+ });
+}
+
+estoque.push({ nome, quantidade });
+   salvar();
+   renderizar();
+
+   document.getElementByld("produto").value ="";
+   document.GetElementByld("quantidade").value="";
+ }
+
+function remover(index){
+  estoque.splice(index, 1);
+  salvar();
+  renderizar();
+}
+  renderizar();
+}
+   renderizar();
+</script>
 </body>
+</html>
