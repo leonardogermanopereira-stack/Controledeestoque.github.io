@@ -62,9 +62,9 @@
   <h1>Controle de Estoque</h1>
 
   <input type="text" id="produto" placeholder="Nome do produto">
-  <input type="number" id="quantitade" placeholder="quantidade">
+  <input type="number" id="quantidade" placeholder="quantidade">
 
-  <button onclick=adicionarProduto()">Adicionar Produto</button>
+  <button onclick="adicionarProduto()">Adicionar Produto</button>
 
 <table>
   <thead>
